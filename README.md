@@ -61,6 +61,7 @@ Outside the cluster, my desktop PC runs Ollama as the LLM backend for K8sGPT.
 | [K8sGPT](https://k8sgpt.ai) | Scans the cluster for issues | Any |
 | [Headlamp](https://headlamp.dev) | Web UI for accessing the cluster | Any |
 | [AmPulsar](https://github.com/am-kenny/ampulsar) | Twitch and TikTok live notifications to Telegram | Any |
+| bot-key-drop | Telegram Vessel Keykeeper bot (private) | `am-server` |
 | [CouchDB](https://couchdb.apache.org) | Sync server for Obsidian | `am-wanderer` |
 | [KitchenOwl](https://kitchenowl.org) | Grocery list and meal planner | `am-server` |
 | [Overleaf](https://github.com/yu-i-i/overleaf-cep) | LaTeX editor (Extended CE) | `am-wanderer` |
@@ -137,6 +138,8 @@ Create each secret in the `homelab` KV mount, for example in the UI at `http://1
 | `monitoring/grafana-admin` | `admin-user`, `admin-password` |
 | `monitoring/alertmanager-telegram` | `bot-token`, `chat-id` |
 | `am-pulsar/am-pulsar-secrets` | `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `TELEGRAM_BOT_TOKEN` |
+| `bot-key-drop/bot-key-drop-secrets` | The bot's settings and secrets |
+| `bot-key-drop/ghcr-tinc-pull` | `.dockerconfigjson`: `{"auths":{"ghcr.io":{"username":"<github-user>","password":"<token>"}}}` to pull the private image |
 | `obsidian/couchdb-admin` | `adminUsername`, `adminPassword`, `cookieAuthSecret`, `erlangCookie` |
 | `kitchenowl/kitchenowl-secrets` | `JWT_SECRET_KEY` |
 | `overleaf/overleaf-secrets` | `OVERLEAF_SESSION_SECRET`, `OVERLEAF_INVITE_TOKEN_SECRET` |
@@ -153,6 +156,12 @@ kubectl get clustersecretstore vault
 The store should report `Valid`. Otherwise `kubectl describe clustersecretstore vault` shows why it can't authenticate to Vault.
 
 ### 6. Deploy everything else
+
+The bot-key-drop chart is private. Log Helm in to `ghcr.io` once, with a token that has `read:packages` permission:
+
+```bash
+echo "$GHCR_TOKEN" | helm registry login ghcr.io --username "$GHCR_USER" --password-stdin
+```
 
 ```bash
 helmfile apply

@@ -1,0 +1,10 @@
+existingSecret: bot-key-drop-secrets
+
+imagePullSecrets:
+  - name: ghcr-tinc-pull
+
+env:
+  LOG_FORMAT: json
+
+nodeSelector:
+  amhome.app/stable: "true"

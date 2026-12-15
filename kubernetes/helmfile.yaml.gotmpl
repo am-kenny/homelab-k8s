@@ -173,6 +173,14 @@ releases:
       - values/am-pulsar/common.yaml
       - values/am-pulsar/{{ . }}.yaml
 {{- end }}
+  - name: bot-key-drop
+    chart: oci://ghcr.io/tinc-studio/charts/bot-key-drop
+    version: 0.4.0
+    namespace: bot-key-drop
+    needs:
+      - external-secrets/secrets
+    values:
+      - values/bot-key-drop.yaml
   # Obsidian sync
   - name: couchdb
     chart: couchdb/couchdb

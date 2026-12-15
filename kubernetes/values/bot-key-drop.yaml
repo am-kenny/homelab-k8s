@@ -1,4 +1,4 @@
-existingSecret: bot-key-drop-env
+existingSecret: bot-key-drop-secrets
 
 imagePullSecrets:
   - name: ghcr-tinc-pull
